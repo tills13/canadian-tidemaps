@@ -1,0 +1,229 @@
+:root {
+  --bg: #0a0a0a;
+  --bg-elev: #161616;
+  --bg-elev-2: #1f1f1f;
+  --fg: #f0f0f0;
+  --fg-dim: #9a9a9a;
+  --fg-faint: #6a6a6a;
+  --accent: #00aaff;
+  --accent-fg: #001a26;
+  --danger: #ff5577;
+  --border: #2a2a2a;
+  --row-min: 44px;
+  --tap: 44px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+}
+
+.topbar h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+#search {
+  width: 100%;
+  height: var(--tap);
+  padding: 0 14px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#search:focus {
+  border-color: var(--accent);
+}
+
+#search::placeholder {
+  color: var(--fg-faint);
+}
+
+.content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 0 12px;
+}
+
+.status {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--fg-dim);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.status .retry {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.list {
+  display: block;
+}
+
+.group {
+  margin: 12px 0 4px;
+}
+
+.group-header {
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--row-min);
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: rgba(0, 170, 255, 0.15);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.row:active {
+  background: var(--bg-elev);
+}
+
+.row.selected {
+  background: rgba(0, 170, 255, 0.12);
+  border-color: rgba(0, 170, 255, 0.3);
+}
+
+.row.selected .row-name {
+  color: var(--accent);
+}
+
+.row-name {
+  flex: 1 1 auto;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  background: var(--bg-elev-2);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.row.selected .row-badge {
+  color: var(--accent);
+  background: rgba(0, 170, 255, 0.18);
+}
+
+.empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--fg-dim);
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px calc(12px + var(--safe-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  flex: 1 1 0;
+  height: var(--tap);
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.btn-primary:disabled {
+  background: var(--bg-elev-2);
+  color: var(--fg-faint);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+.btn-secondary:active {
+  background: var(--bg-elev);
+}
+
+.btn-primary:not(:disabled):active {
+  filter: brightness(0.9);
+}
