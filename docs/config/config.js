@@ -31,6 +31,18 @@
     }
   }
 
+  // why: the Pebble phone app passes `return_to=pebblejs://close#`; the SDK
+  // emulator passes `return_to=http://localhost:<port>/close?`. Either way,
+  // appending an encoded JSON payload yields the callback URL.
+  function getReturnTo() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('return_to') || 'pebblejs://close#';
+    } catch (e) {
+      return 'pebblejs://close#';
+    }
+  }
+
   function readCache() {
     try {
       var ts = parseInt(localStorage.getItem(CACHE_TS_KEY), 10);
@@ -210,11 +222,11 @@
       stationId: state.selectedId,
       stationName: state.selectedName || state.selectedId
     };
-    window.location = 'pebblejs://close#' + encodeURIComponent(JSON.stringify(payload));
+    window.location = getReturnTo() + encodeURIComponent(JSON.stringify(payload));
   }
 
   function onCancel() {
-    window.location = 'pebblejs://close#';
+    window.location = getReturnTo();
   }
 
   function onSearchInput() {
