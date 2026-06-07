@@ -32,14 +32,19 @@
   }
 
   // why: the Pebble phone app passes `return_to=pebblejs://close#`; the SDK
-  // emulator passes `return_to=http://localhost:<port>/close?`. Either way,
-  // appending an encoded JSON payload yields the callback URL.
+  // emulator passes `return_to=http://localhost:<port>/close?`. Allowlist the
+  // two known shapes — an attacker-controlled `?return_to=javascript:...` URL
+  // would otherwise fire arbitrary JS in this origin when Save is clicked.
+  var DEFAULT_RETURN_TO = 'pebblejs://close#';
   function getReturnTo() {
     try {
-      var params = new URLSearchParams(window.location.search);
-      return params.get('return_to') || 'pebblejs://close#';
+      var v = new URLSearchParams(window.location.search).get('return_to');
+      if (!v) return DEFAULT_RETURN_TO;
+      if (v === 'pebblejs://close#') return v;
+      if (/^http:\/\/localhost(:\d+)?\/close\?$/.test(v)) return v;
+      return DEFAULT_RETURN_TO;
     } catch (e) {
-      return 'pebblejs://close#';
+      return DEFAULT_RETURN_TO;
     }
   }
 
