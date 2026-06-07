@@ -67,7 +67,7 @@ static void handle_series_end(void) {
 
 static void handle_station(Tuple *id_t, Tuple *name_t) {
   const char *id = id_t->value->cstring;
-  const char *name = (name_t && name_t->value->cstring[0]) ? name_t->value->cstring : id;
+  const char *name = (name_t && name_t->length > 1) ? name_t->value->cstring : id;
   storage_save_station(id, name);
   if (s_on_station_updated) s_on_station_updated(id, name);
 }
