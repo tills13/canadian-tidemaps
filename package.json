@@ -1,0 +1,34 @@
+{
+  "name": "canadian-tidemaps",
+  "author": "Tyler Sebastian",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Canadian Tidemaps",
+    "uuid": "7b995f7c-d660-43d0-809e-b6b36bd3c564",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["emery", "basalt", "chalk", "diorite"],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "FETCH_TIDES",
+      "CHUNK_ACK",
+      "STATION_ID",
+      "STATION_NAME",
+      "SERIES_START",
+      "SERIES_BASE_TS",
+      "SERIES_STEP_S",
+      "CHUNK_SEQ",
+      "CHUNK_DATA",
+      "SERIES_END"
+    ],
+    "resources": {
+      "media": []
+    },
+    "capabilities": ["location", "configurable"]
+  }
+}
